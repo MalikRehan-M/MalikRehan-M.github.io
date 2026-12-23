@@ -1,0 +1,297 @@
+/* Loaded after globals.css. Fonts, spacing fixes and a readable light theme. */
+
+/* Fonts */
+body,
+button {
+  font-family: var(--site-sans), Arial, Helvetica, sans-serif;
+}
+.nav-links,
+.eyebrow,
+.metric strong,
+.metric span,
+.cert p,
+.status,
+.diagram-flow,
+.diagram-caption,
+.outcome,
+.decisions,
+.case-links,
+.stack-card h3,
+.job-product,
+.socials,
+.facts span,
+.footer {
+  font-family: var(--site-mono), Consolas, Menlo, monospace;
+}
+.hero h1,
+.section-head h2,
+.contact h2,
+.case h3 {
+  letter-spacing: -0.045em;
+}
+.section-head h2,
+.contact h2,
+.case h3 {
+  font-weight: 600;
+}
+.job-toggle h3,
+.cert h3 {
+  font-weight: 600;
+}
+
+/* Small text was 9 to 11px */
+.eyebrow,
+.metric span,
+.cert p,
+.outcome,
+.facts span,
+.footer,
+.decisions h4,
+.tags span,
+.diagram-flow,
+.status {
+  font-size: 12px;
+}
+.diagram-caption {
+  font-size: 11px;
+}
+.decisions,
+.case-links,
+.socials,
+.nav-links {
+  font-size: 13px;
+}
+
+/* Small copper and blue text needs more contrast than the button colour */
+.site-shell {
+  --copper-text: #d07f54;
+  --link: #8fb3c7;
+  --copy: #aab5b3;
+  background: var(--dark);
+}
+.dark .metric strong,
+.metric strong,
+.status,
+.stack-card h3,
+.facts span,
+.wordmark span {
+  color: var(--copper-text);
+}
+.socials,
+.footer a {
+  color: var(--link);
+}
+.metric span,
+.eyebrow,
+.company,
+.cert p,
+.footer {
+  color: #93a19f;
+}
+.paper .eyebrow,
+.paper .section-head > p {
+  color: #55625f;
+}
+.paper .outcome,
+.paper .decisions b {
+  color: #96481f;
+}
+.paper .case-links {
+  color: #33627b;
+}
+
+/* Icons sit on the same line as their label */
+.nav-cta,
+.email,
+.case-links a,
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.nav-cta svg,
+.button svg,
+.case-links svg,
+.email svg,
+.socials svg {
+  flex: none;
+  margin-left: 0;
+  width: 14px;
+  height: 14px;
+}
+.button {
+  gap: 8px;
+}
+.cert > svg {
+  flex: none;
+}
+.socials,
+.case-links {
+  flex-wrap: wrap;
+}
+.case-links a:hover,
+.socials a:hover,
+.email:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Spacing */
+.metric-grid {
+  gap: 28px 40px;
+}
+.outcome {
+  display: inline-block;
+}
+.case h3 {
+  margin: 22px 0 14px;
+}
+.case-problem {
+  margin: 0;
+}
+.decisions {
+  margin: 28px 0 22px;
+}
+.stack-card h3 {
+  margin-bottom: 14px;
+}
+.stack-card p {
+  max-width: 260px;
+}
+/* The AI workflow card runs the full width under the other four */
+.stack-card:nth-child(5) {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+.stack-card:nth-child(5) p {
+  max-width: none;
+}
+.job-product {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #93a19f;
+}
+.job-detail ul {
+  margin: 14px 0 0;
+}
+.chevron {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.chevron-open {
+  transform: rotate(180deg);
+}
+.diagram-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.diagram-flow span {
+  background: #eff2f1;
+}
+.certifications {
+  padding-top: 0;
+}
+section[id] {
+  scroll-margin-top: 0;
+}
+
+/* Light theme: these colours were fixed for the dark one */
+.light {
+  --copper-text: #96481f;
+  --link: #33627b;
+  --copy: #4d5a57;
+}
+.light .nav {
+  border-bottom-color: #0d121118;
+}
+.light .nav-wrap {
+  color: #0d1211;
+}
+.light .icon-button,
+.light .nav-links,
+.light .hero-copy,
+.light .stack-card p,
+.light .job-detail li,
+.light .facts p {
+  color: var(--copy);
+}
+.light .dark .eyebrow,
+.light .metric span,
+.light .company,
+.light .job-product,
+.light .cert p,
+.light .footer {
+  color: #5a6764;
+}
+.light .hero h1 span,
+.light .contact h2 span {
+  color: #6b7976;
+}
+.light .job-detail {
+  background: #f7f9f8;
+}
+.light .job-detail .tags span {
+  color: #4d5a57;
+  border-color: #aebbb8;
+}
+.light .paper .eyebrow,
+.light .paper .section-head > p,
+.light .paper .case-problem {
+  color: #a7b3b0;
+}
+.light .paper .outcome,
+.light .paper .decisions b {
+  color: #d98f68;
+}
+.light .paper .decisions p {
+  border-top-color: #2a3638;
+}
+.light .paper .tags span {
+  color: #a7b3b0;
+  border-color: #435051;
+}
+.light .paper .case-links {
+  color: #8fb3c7;
+}
+
+@media (max-width: 759px) {
+  .hero {
+    padding: 140px 0 80px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 12.5vw, 72px);
+  }
+  .experience,
+  .stack,
+  .work,
+  .contact {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .certifications {
+    padding-bottom: 80px;
+  }
+  .case-list {
+    gap: 72px;
+  }
+  .email {
+    font-size: 16px;
+  }
+  .diagram-flow,
+  .diagram-node {
+    gap: 7px;
+  }
+  .diagram-flow {
+    font-size: 11px;
+  }
+  .diagram-flow span {
+    padding: 10px 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
