@@ -163,7 +163,7 @@ export default function Page() {
       <main>
         <section className="dark hero">
           <div className="container hero-inner">
-            <SectionLabel>Senior Software Engineer / India</SectionLabel>
+            <SectionLabel>Senior Software Engineer / Bangalore, India</SectionLabel>
             <h1>Building multi-tenant SaaS <span>with Angular, Node.js &amp; AWS.</span></h1>
             <p className="hero-copy">
               I build enterprise products end to end: Angular micro front ends, event-driven Node.js services,
@@ -256,7 +256,7 @@ export default function Page() {
               </div>
             </div>
             <div className="facts">
-              <p><span>LOCATION</span>Dharwad, India</p>
+              <p><span>LOCATION</span>Bangalore, India</p>
               <p><span>TIMEZONE</span>IST (UTC +05:30)</p>
               <p><span>FOCUS</span>Angular, Node.js, AWS</p>
             </div>

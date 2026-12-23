@@ -263,6 +263,9 @@ section[id] {
   .hero h1 {
     font-size: clamp(42px, 12.5vw, 72px);
   }
+  .hero .eyebrow {
+    letter-spacing: 0.05em;
+  }
   .experience,
   .stack,
   .work,
