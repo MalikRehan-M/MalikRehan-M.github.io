@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, ChevronDown, Code2, GraduationCap, Moon, Sun } from 'lucide-react'
 
 const EMAIL = 'malikrehan.meeranaik@gmail.com'
-const LINKEDIN = 'https://www.linkedin.com/in/malikrehan-meeranaik-aa2967238/'
+const LINKEDIN = 'https://www.linkedin.com/in/malikrehan-meeranaik/'
 const GITHUB = 'https://github.com/MalikRehan-M'
 const RESUME = '/MALIKREHAN_MEERANAIK.pdf'
 
