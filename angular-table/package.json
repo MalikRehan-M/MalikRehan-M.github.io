@@ -1,0 +1,24 @@
+{
+  "name": "angular-table",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ng build && node copy.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "21.2.28",
+    "@angular/compiler": "21.2.28",
+    "@angular/core": "21.2.28",
+    "@angular/elements": "21.2.28",
+    "@angular/platform-browser": "21.2.28",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.34",
+    "@angular/cli": "21.2.34",
+    "@angular/compiler-cli": "21.2.28",
+    "typescript": "~5.9.3"
+  }
+}

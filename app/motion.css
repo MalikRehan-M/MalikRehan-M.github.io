@@ -1,0 +1,524 @@
+/* The tile grid, typed title, GymOS map, Angular demo, menu and scroll motion.
+   Motion runs only when <html data-motion="on">, which a small script sets before the first paint. */
+
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+.when-light,
+.light .when-dark {
+  display: none;
+}
+.light .when-light {
+  display: block;
+}
+
+/* Header stays in reach, so the menu works from anywhere on the page */
+.nav-wrap {
+  position: fixed;
+  background: var(--dark);
+}
+.nav {
+  height: 68px;
+}
+.nav-links {
+  gap: 24px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+}
+.hero-inner {
+  position: relative;
+}
+.tile-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to left, #000 24%, transparent 66%);
+}
+
+/* Typed title. The hidden copy holds the space, so nothing below it moves. */
+.hero h1.type-title {
+  display: grid;
+}
+.type-hold,
+.type-live {
+  grid-area: 1 / 1;
+}
+.type-hold {
+  visibility: hidden;
+}
+.hero h1 .type-hold,
+.hero h1 .type-live,
+.light .hero h1 .type-live {
+  color: inherit;
+}
+.light .hero h1 .letter {
+  color: inherit;
+}
+.hero h1 .soft,
+.hero h1 .soft .letter {
+  color: #83908f;
+}
+.light .hero h1 .soft,
+.light .hero h1 .soft .letter {
+  color: #6b7976;
+}
+.hero h1 .letter {
+  color: inherit;
+  position: relative;
+}
+.caret {
+  position: relative;
+}
+.caret::before,
+.letter::after {
+  content: '';
+  position: absolute;
+  left: 0.05em;
+  bottom: 0.2em;
+  width: 0.06em;
+  height: 0.78em;
+  background: var(--copper);
+}
+.letter::after {
+  left: auto;
+  right: -0.07em;
+  opacity: 0;
+}
+html[data-motion='on'] .letter {
+  animation: type 1ms calc(var(--i) * 38ms + 250ms) both;
+}
+html[data-motion='on'] .letter::after {
+  animation: caret-pass 38ms steps(1) calc(var(--i) * 38ms + 250ms);
+}
+html[data-motion='on'] .soft .letter:last-child::after {
+  animation: blink 1s steps(1) calc(var(--i) * 38ms + 250ms) 3;
+}
+.caret-rest::before {
+  opacity: 0;
+}
+html[data-motion='on'] .caret-rest::before {
+  animation: blink 1s steps(1) 3;
+}
+@keyframes type {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes caret-pass {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+}
+
+.metric strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Experience: the line follows your scroll and switches each job on as it arrives */
+.experience {
+  overflow-x: clip;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--copper);
+  transform-origin: top;
+}
+.job-dot {
+  background: var(--copper);
+}
+.job-toggle {
+  transition: border-color 0.2s;
+}
+.job-toggle:hover {
+  border-color: var(--copper);
+}
+.job-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.job-fold > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.job-fold-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+html[data-motion='on'] .job-fold {
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.3, 0, 0.2, 1),
+    visibility 0.32s;
+}
+html[data-motion='off'] .chevron {
+  transition: none;
+}
+@supports (animation-timeline: view()) {
+  html[data-motion='on'] .timeline {
+    view-timeline: --timeline block;
+    view-timeline-inset: 68% 32%;
+  }
+  html[data-motion='on'] .timeline::before {
+    animation: grow linear both;
+    animation-timeline: --timeline;
+    animation-range: cover 0% cover 100%;
+  }
+  html[data-motion='on'] .job {
+    view-timeline: --job block;
+    animation: arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 260px;
+  }
+  html[data-motion='on'] .job-right {
+    --from: 48px;
+  }
+  html[data-motion='on'] .job-dot {
+    animation: switch-on linear both;
+    animation-timeline: --job;
+    animation-range: entry calc(0% + 32vh) entry calc(0% + 32vh + 24px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.15;
+    transform: translateX(var(--from, -48px));
+  }
+}
+@keyframes switch-on {
+  from {
+    background: var(--dark);
+  }
+}
+
+/* GymOS map */
+.map {
+  margin: 0;
+  background: #dbe2e0;
+  border: 1px solid #c7d0cd;
+  color: #0d1211;
+}
+.map-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #c7d0cd;
+}
+.map-switch {
+  display: flex;
+}
+.map-bar button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #869490;
+  background: none;
+  color: #34413f;
+  font-size: 13px;
+  cursor: pointer;
+}
+.map-switch button + button {
+  border-left: 0;
+}
+.map-switch button[aria-pressed='true'] {
+  background: #0e1416;
+  border-color: #0e1416;
+  color: #edf1f0;
+}
+.map-bar .map-pause {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 14px 4px 18px;
+}
+.map-link {
+  stroke: #869490;
+  stroke-width: 1;
+}
+.map-node rect {
+  fill: #eff2f1;
+  stroke: #869490;
+}
+.map-node.lit rect {
+  stroke: #a8562f;
+  stroke-width: 2;
+}
+.map-node.lit-back rect {
+  stroke: #33627b;
+  stroke-width: 2;
+}
+.map text {
+  text-anchor: middle;
+}
+.map-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: #0d1211;
+}
+.map-role {
+  font-size: 11.5px;
+  fill: #4a5856;
+}
+.map-dot {
+  fill: #a8562f;
+}
+.map-dot.back {
+  fill: #33627b;
+}
+html[data-motion='on'] .map-text {
+  animation: swap 0.3s calc(var(--i) * 55ms) both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Angular demo */
+.demo {
+  padding: 100px 0;
+}
+.demo .section-head > p:not(.eyebrow) {
+  max-width: 640px;
+  margin-bottom: 0;
+  color: var(--copy);
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--link);
+  font-size: 14px;
+}
+.source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.source svg {
+  width: 14px;
+  height: 14px;
+}
+.ng-frame {
+  min-height: 498px;
+}
+.ng-frame > p {
+  display: grid;
+  place-items: center;
+  height: 466px;
+  margin: 0;
+  border: 1px solid var(--rule);
+  color: var(--copy);
+}
+.light {
+  --table-ink: #0d1211;
+  --table-line: #aebbb8;
+  --table-quiet: #5a6764;
+  --table-lift: #d5ddda;
+}
+.demo + .stack {
+  padding-top: 0;
+}
+
+/* Menu */
+.menu-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--copy);
+  font-size: 13px;
+  cursor: pointer;
+}
+.menu-open:hover {
+  border-color: var(--steel);
+}
+.menu-open svg {
+  width: 15px;
+  height: 15px;
+}
+.menu-open kbd {
+  font-family: inherit;
+}
+.menu-lines {
+  display: none;
+}
+.menu {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid #435051;
+  background: var(--surface);
+  color: #edf1f0;
+  outline: none;
+}
+.light .menu {
+  border-color: #aebbb8;
+  color: #0d1211;
+}
+.menu::backdrop {
+  background: #0e1416c7;
+}
+html[data-motion='on'] .menu[open] {
+  animation: open-menu 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes open-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.menu-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.menu-top svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--copy);
+}
+.menu-top input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.menu-top input::placeholder {
+  color: var(--copy);
+}
+.menu-top button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 13px;
+  cursor: pointer;
+}
+.menu ul {
+  max-height: min(540px, 66vh);
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  list-style: none;
+}
+.menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.menu li small {
+  overflow: hidden;
+  color: var(--copy);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu li[aria-selected='true'] {
+  background: #2a3638;
+}
+.light .menu li[aria-selected='true'] {
+  background: #d0d9d6;
+}
+.menu-note {
+  margin: 0;
+  padding: 0 20px 16px;
+  color: var(--copy);
+  font-size: 14px;
+}
+.menu-note:empty {
+  display: none;
+}
+
+/* Theme switch opens as a circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 1019px) {
+  .nav-cta {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  .tile-grid {
+    opacity: 0.55;
+    mask-image: linear-gradient(to left, #000, transparent 72%);
+  }
+  .menu-open {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+    border: 0;
+    background: none;
+  }
+  .menu-open svg.menu-search,
+  .menu-open kbd {
+    display: none;
+  }
+  .menu-open .menu-lines {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  .menu {
+    margin-top: 76px;
+  }
+  .menu li {
+    min-height: 48px;
+  }
+  .demo {
+    padding: 80px 0;
+  }
+}

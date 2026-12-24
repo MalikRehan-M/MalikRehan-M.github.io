@@ -11,8 +11,6 @@ button {
 .metric span,
 .cert p,
 .status,
-.diagram-flow,
-.diagram-caption,
 .outcome,
 .decisions,
 .case-links,
@@ -48,12 +46,8 @@ button {
 .footer,
 .decisions h4,
 .tags span,
-.diagram-flow,
 .status {
   font-size: 12px;
-}
-.diagram-caption {
-  font-size: 11px;
 }
 .decisions,
 .case-links,
@@ -63,11 +57,10 @@ button {
 }
 
 /* Small copper and blue text needs more contrast than the button colour */
-.site-shell {
+:root {
   --copper-text: #d07f54;
   --link: #8fb3c7;
   --copy: #aab5b3;
-  background: var(--dark);
 }
 .dark .metric strong,
 .metric strong,
@@ -138,6 +131,10 @@ button {
 }
 
 /* Spacing */
+/* Tailwind caps .container at each breakpoint, which pushed sections out of line with the hero */
+.container {
+  max-width: none;
+}
 .metric-grid {
   gap: 28px 40px;
 }
@@ -182,19 +179,11 @@ button {
 .chevron-open {
   transform: rotate(180deg);
 }
-.diagram-node {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.diagram-flow span {
-  background: #eff2f1;
-}
 .certifications {
   padding-top: 0;
 }
 section[id] {
-  scroll-margin-top: 0;
+  scroll-margin-top: 68px;
 }
 
 /* Light theme: these colours were fixed for the dark one */
@@ -281,20 +270,5 @@ section[id] {
   }
   .email {
     font-size: 16px;
-  }
-  .diagram-flow,
-  .diagram-node {
-    gap: 7px;
-  }
-  .diagram-flow {
-    font-size: 11px;
-  }
-  .diagram-flow span {
-    padding: 10px 7px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .chevron {
-    transition: none;
   }
 }

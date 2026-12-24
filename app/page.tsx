@@ -2,17 +2,33 @@
 
 import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, ChevronDown, Code2, GraduationCap, Moon, Sun } from 'lucide-react'
+import { AngularTable } from './parts/angular-table'
+import { CommandMenu } from './parts/command-menu'
+import { Count } from './parts/count'
+import { GymosMap } from './parts/gymos-map'
+import { toggleTheme } from './parts/settings'
+import { TileGrid } from './parts/tile-grid'
+import { TypeTitle } from './parts/type-title'
 
 const EMAIL = 'malikrehan.meeranaik@gmail.com'
 const LINKEDIN = 'https://www.linkedin.com/in/malikrehan-meeranaik/'
 const GITHUB = 'https://github.com/MalikRehan-M'
 const RESUME = '/MALIKREHAN_MEERANAIK.pdf'
+const TABLE_SOURCE = `${GITHUB}/MalikRehan-M.github.io/tree/main/angular-table`
 
 const navItems = [
   ['Experience', '#experience'],
   ['Project', '#work'],
+  ['Live demo', '#demo'],
   ['Stack', '#stack'],
   ['Contact', '#contact'],
+]
+
+const menuSections = [...navItems.slice(0, 4), ['Certifications and education', '#credentials'], navItems[4]]
+const menuLinks = [
+  ['Open résumé', RESUME, 'cv download pdf'],
+  ['LinkedIn', LINKEDIN, 'profile social'],
+  ['GitHub', GITHUB, 'code repositories'],
 ]
 
 const metrics = [
@@ -67,9 +83,7 @@ const projects = [
   {
     badge: 'In progress',
     title: 'GymOS',
-    text: 'My own full stack app, still in progress. I am building it and hosting it myself, and moving it to AWS next.',
-    flow: ['VERCEL', 'RAILWAY', 'SUPABASE'],
-    caption: 'HOSTING TODAY',
+    text: 'A platform for independent gyms to run memberships, billing and attendance in one place. It is my own app: I am building it and hosting it myself, and moving it to AWS next.',
     listTitle: 'Where it stands',
     list: [
       'Runs today on Vercel, Railway and Supabase.',
@@ -100,23 +114,6 @@ function SectionLabel({ children, light }: { children: ReactNode; light?: boolea
   return <p className={light ? 'eyebrow eyebrow-light' : 'eyebrow'}>{children}</p>
 }
 
-function Diagram({ flow, caption }: { flow: string[]; caption: string }) {
-  return (
-    <div className="diagram" aria-hidden="true">
-      <div className="diagram-grid" />
-      <div className="diagram-flow">
-        {flow.map((node, i) => (
-          <div className="diagram-node" key={node}>
-            {i > 0 && <i>→</i>}
-            <span>{node}</span>
-          </div>
-        ))}
-      </div>
-      <p className="diagram-caption">{caption}</p>
-    </div>
-  )
-}
-
 function Job({ job, right, startOpen }: { job: (typeof jobs)[number]; right: boolean; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen)
   return (
@@ -130,31 +127,32 @@ function Job({ job, right, startOpen }: { job: (typeof jobs)[number]; right: boo
         </div>
         <ChevronDown className={open ? 'chevron chevron-open' : 'chevron'} />
       </button>
-      {open && (
-        <div className="job-detail">
-          <p className="job-product">{job.product}</p>
-          <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
-          <div className="tags">{job.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      <div className={open ? 'job-fold job-fold-open' : 'job-fold'} inert={!open}>
+        <div>
+          <div className="job-detail">
+            <p className="job-product">{job.product}</p>
+            <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            <div className="tags">{job.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+          </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
 
 export default function Page() {
-  const [light, setLight] = useState(false)
-
   return (
-    <div className={light ? 'site-shell light' : 'site-shell'} id="top">
+    <div className="site-shell" id="top">
       <header className="nav-wrap">
         <nav className="nav container" aria-label="Main">
-          <a className="wordmark" href="#top" aria-label="Malikrehan Meeranaik, back to top">MM<span>.</span></a>
+          <a className="wordmark" href="#top" aria-label="MM. Malikrehan Meeranaik, back to top">MM<span>.</span></a>
           <div className="nav-links">
             {navItems.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
           </div>
           <div className="nav-actions">
-            <button className="icon-button" type="button" aria-label="Toggle theme" onClick={() => setLight(!light)}>
-              {light ? <Moon /> : <Sun />}
+            <CommandMenu sections={menuSections} links={menuLinks} email={EMAIL} />
+            <button className="icon-button" type="button" aria-label="Switch between dark and light" onClick={(e) => toggleTheme(e.currentTarget)}>
+              <Moon className="when-light" /><Sun className="when-dark" />
             </button>
             <a className="nav-cta" href="#contact">Get in touch <ArrowUpRight /></a>
           </div>
@@ -163,9 +161,10 @@ export default function Page() {
 
       <main>
         <section className="dark hero">
+          <TileGrid />
           <div className="container hero-inner">
             <SectionLabel>Senior Software Engineer / Bangalore, India</SectionLabel>
-            <h1>Building multi-tenant SaaS <span>with Angular, Node.js &amp; AWS.</span></h1>
+            <TypeTitle />
             <p className="hero-copy">
               I build enterprise products end to end: Angular micro front ends, event-driven Node.js services,
               subscription billing and single sign-on.
@@ -180,7 +179,7 @@ export default function Page() {
         <section className="dark metrics" aria-label="Key numbers">
           <div className="container metric-grid">
             {metrics.map(([num, label]) => (
-              <div className="metric" key={label}><strong>{num}</strong><span>{label}</span></div>
+              <div className="metric" key={label}><Count value={num} /><span>{label}</span></div>
             ))}
           </div>
         </section>
@@ -203,7 +202,7 @@ export default function Page() {
             <div className="case-list">
               {projects.map((project) => (
                 <article className="case" key={project.title}>
-                  <div className="case-visual"><Diagram flow={project.flow} caption={project.caption} /></div>
+                  <div className="case-visual"><GymosMap /></div>
                   <div className="case-content">
                     <span className="outcome">{project.badge}</span>
                     <h3>{project.title}</h3>
@@ -217,6 +216,21 @@ export default function Page() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="dark demo" id="demo">
+          <div className="container">
+            <div className="section-head">
+              <SectionLabel>Live demo</SectionLabel>
+              <h2>Angular, running inside this page</h2>
+              <p>
+                This site is built with React. The table below is a separate Angular app, loaded into it as a micro front end.
+                Click a heading to sort, drag it to move the column, pull its edge to resize, or search 10,000 sample rows.
+              </p>
+              <a className="source" href={TABLE_SOURCE} target="_blank" rel="noopener">Read the source <ArrowUpRight /></a>
+            </div>
+            <AngularTable />
           </div>
         </section>
 

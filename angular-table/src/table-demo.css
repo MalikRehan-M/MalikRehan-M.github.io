@@ -1,0 +1,168 @@
+:host {
+  display: block;
+  color: var(--table-ink, #edf1f0);
+  font-family: inherit;
+  font-size: 14px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  background: var(--surface);
+}
+label {
+  color: var(--copy);
+  white-space: nowrap;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--table-line, #435051);
+  border-radius: 0;
+  background: var(--dark);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+input::placeholder {
+  color: var(--table-quiet, #8b9997);
+}
+.scroller {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  background: var(--dark);
+}
+.table {
+  position: relative;
+  min-width: 100%;
+}
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  box-sizing: border-box;
+}
+.body {
+  position: relative;
+}
+.tr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--rule);
+  box-sizing: border-box;
+}
+.th,
+.td {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.td.num {
+  font-variant-numeric: tabular-nums;
+}
+.th {
+  gap: 8px;
+  font-weight: 500;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.th.sorted {
+  color: var(--copper-text);
+}
+.th i {
+  font-style: normal;
+}
+.th b {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+.th b::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--table-line, #435051);
+}
+.th b:hover::after,
+.th b:focus-visible::after {
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--copper);
+}
+.dragging {
+  z-index: 1;
+  background: var(--table-lift, #1f2a2d);
+  cursor: grabbing;
+  transition: none;
+}
+.empty {
+  position: absolute;
+  left: 16px;
+  top: 56px;
+  margin: 0;
+  color: var(--copy);
+}
+.empty button {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 0;
+  color: var(--copy);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .th,
+  .td {
+    transition: none;
+  }
+}

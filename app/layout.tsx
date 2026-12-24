@@ -3,6 +3,8 @@ import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 import './globals.css'
 import './site.css'
+import './motion.css'
+import { BOOT } from './parts/settings'
 
 const sans = localFont({
   src: './fonts/archivo.woff2',
@@ -51,7 +53,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   )

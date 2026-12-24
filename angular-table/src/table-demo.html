@@ -1,0 +1,74 @@
+<div class="tools">
+  <label for="q">Search bookings</label>
+  <input #q id="q" type="search" autocomplete="off" placeholder="yoga friday" (input)="search($event)" />
+</div>
+
+<div class="scroller" #scroller tabindex="0" role="region" aria-label="Bookings table, scrollable" [style.height.px]="viewHeight + rowHeight" (scroll)="scrolled($event)">
+  <div class="table" role="table" aria-label="Sample class bookings" [attr.aria-rowcount]="sorted().length + 1" [style.width.px]="totalWidth()">
+    <div class="head" role="row" [style.height.px]="rowHeight">
+      @for (col of columns; track col.key) {
+        <div
+          class="th"
+          role="columnheader"
+          tabindex="0"
+          [class.dragging]="drag()?.active && drag()?.key === col.key"
+          [class.sorted]="sort().key === col.key"
+          [attr.aria-sort]="ariaSort(col.key)"
+          [attr.aria-colindex]="order().indexOf(col.key) + 1"
+          [style.width.px]="widths()[col.key]"
+          [style.transform]="'translateX(' + (left()[col.key] + (drag()?.key === col.key ? drag()!.offset : 0)) + 'px)'"
+          (pointerdown)="dragStart($event, col.key)"
+          (pointermove)="dragMove($event)"
+          (pointerup)="dragEnd(col.key)"
+          (pointercancel)="drag.set(null)"
+          (keydown)="keys($event, col.key)"
+        >
+          <span>{{ col.label }}</span>
+          <i aria-hidden="true">{{ sort().key === col.key ? (sort().up ? '↑' : '↓') : '' }}</i>
+          <b
+            role="separator"
+            tabindex="0"
+            aria-orientation="vertical"
+            [attr.aria-label]="'Width of ' + col.label"
+            [attr.aria-valuenow]="widths()[col.key]"
+            aria-valuemin="84"
+            aria-valuemax="480"
+            (pointerdown)="resizeStart($event, col.key)"
+            (keydown)="resizeKeys($event, col.key)"
+          ></b>
+        </div>
+      }
+    </div>
+    <div class="body" role="rowgroup" [style.height.px]="sorted().length * rowHeight">
+      @for (item of visible(); track item.row.id) {
+        <div class="tr" role="row" [attr.aria-rowindex]="item.index + 2" [style.height.px]="rowHeight" [style.transform]="'translateY(' + item.index * rowHeight + 'px)'">
+          @for (col of columns; track col.key) {
+            <div
+              class="td"
+              role="cell"
+              [class.dragging]="drag()?.active && drag()?.key === col.key"
+              [class.num]="col.number"
+              [attr.aria-colindex]="order().indexOf(col.key) + 1"
+              [style.width.px]="widths()[col.key]"
+              [style.transform]="'translateX(' + (left()[col.key] + (drag()?.key === col.key ? drag()!.offset : 0)) + 'px)'"
+            >
+              {{ item.row[col.key] }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  @if (!sorted().length) {
+    <p class="empty">
+      No bookings match “{{ query() }}”.
+      <button type="button" (click)="clear(q)">Clear the search</button>
+    </p>
+  }
+</div>
+
+<p class="foot">
+  <span>{{ total() }} rows, {{ visible().length }} drawn</span>
+  <span>Angular {{ angular }}</span>
+</p>
+<p class="sr" aria-live="polite">{{ message() }}</p>
