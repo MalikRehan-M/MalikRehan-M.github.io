@@ -81,7 +81,7 @@ const projects = [
 ]
 
 const stack = [
-  ['FRONTEND.UI', 'Angular (17 to 21) · TypeScript · React · Next.js · Redux · MobX · PrimeNG · Material UI · Tailwind CSS'],
+  ['FRONTEND.UI', 'Angular (17 to 21) · Nx · TypeScript · React · Next.js · Redux · MobX · PrimeNG · Material UI · Tailwind CSS'],
   ['BACKEND.API', 'Node.js · Express · ASP.NET Web API · C# · NATS JetStream · Socket.IO · Stripe'],
   ['DATA.STORE', 'MongoDB · Neo4j · MySQL · SQL Server'],
   ['CLOUD.TESTING', 'AWS (Cognito, S3, Lambda, SQS) · Playwright · Vitest · GitLab · GitHub'],
