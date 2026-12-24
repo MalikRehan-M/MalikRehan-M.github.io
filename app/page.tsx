@@ -46,8 +46,9 @@ const jobs = [
       'Implemented single sign-on with AWS Cognito, with automatic token refresh and synchronised logout across tabs.',
       'Added support for 7 languages across every front-end application.',
       'Built restaurant, transportation, spa and guest registration features for the hotel platform.',
+      'Contributed to field service, energy monitoring, insurance and expense web apps in React and Angular.',
     ],
-    tags: ['Angular', 'ASP.NET Web API', 'C#', 'Node.js', 'AWS Cognito'],
+    tags: ['Angular', 'React', 'ASP.NET Web API', 'C#', 'Node.js', 'AWS Cognito'],
   },
   {
     role: 'Freelance Web Developer',
@@ -80,9 +81,9 @@ const projects = [
 ]
 
 const stack = [
-  ['FRONTEND.UI', 'Angular (17 to 21) · TypeScript · React · PrimeNG · Material UI · Tailwind CSS'],
+  ['FRONTEND.UI', 'Angular (17 to 21) · TypeScript · React · Next.js · Redux · MobX · PrimeNG · Material UI · Tailwind CSS'],
   ['BACKEND.API', 'Node.js · Express · ASP.NET Web API · C# · NATS JetStream · Socket.IO · Stripe'],
-  ['DATA.STORE', 'MongoDB · Neo4j · MySQL'],
+  ['DATA.STORE', 'MongoDB · Neo4j · MySQL · SQL Server'],
   ['CLOUD.TESTING', 'AWS (Cognito, S3, Lambda, SQS) · Playwright · Vitest · GitLab · GitHub'],
   ['AI.WORKFLOW', 'AI-assisted development with Claude Code'],
 ]
